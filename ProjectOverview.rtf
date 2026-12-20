@@ -1,0 +1,617 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;\f1\froman\fcharset0 Times-Bold;\f2\fmodern\fcharset0 Courier;
+\f3\froman\fcharset0 TimesNewRomanPSMT;\f4\fmodern\fcharset0 Courier-Bold;\f5\fnil\fcharset0 Menlo-Regular;
+}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}
+{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}
+{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}
+{\list\listtemplateid4\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}}{\leveltext\leveltemplateid301\'01\'00;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid4}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\fs24 \cf0 \expnd0\expndtw0\kerning0
+\
+\pard\pardeftab720\sa321\partightenfactor0
+
+\f1\b\fs48 \cf0 \outl0\strokewidth0 \strokec2 HamroCheckout \'97 Project Documentation, Roles & Architecture\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\fs24 \cf0 HamroCheckout
+\f0\b0  is a mobile-first 
+\f1\b 1-Page Social Commerce Checkout & Seller Order Dashboard
+\f0\b0  for Instagram, TikTok, and WhatsApp sellers in Nepal. It lets sellers share a single link (
+\f2\fs26 [https://hamrocheckout.np/storename](https://hamrocheckout.np/storename)
+\f0\fs24 ) where buyers browse products, calculate zone/location-based delivery fees in NPR, and place Cash on Delivery (COD) or digital wallet orders without logging in.\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f1\b\fs36 \cf0 1. User Roles & Permissions\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\b0\fs24 \cf0 HamroCheckout separates access across three roles: 
+\f1\b Buyer
+\f0\b0 , 
+\f1\b Seller
+\f0\b0 , and 
+\f1\b Admin
+\f0\b0 .\
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b\fs28 \cf0 Role Matrix\
+
+\itap1\trowd \taflags0 \trgaph108\trleft-108 \trbrdrt\brdrnil \trbrdrl\brdrnil \trbrdrr\brdrnil 
+\clvertalc \clshdrawnil \clwWidth706\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx1728
+\clvertalc \clshdrawnil \clwWidth2367\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx3456
+\clvertalc \clshdrawnil \clwWidth2656\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx5184
+\clvertalc \clshdrawnil \clwWidth7794\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx6912
+\clvertalc \clshdrawnil \clwWidth1715\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx8640
+\pard\intbl\itap1\pardeftab720\qc\partightenfactor0
+
+\fs24 \cf0 Role\cell 
+\pard\intbl\itap1\pardeftab720\qc\partightenfactor0
+\cf0 Authentication\cell 
+\pard\intbl\itap1\pardeftab720\qc\partightenfactor0
+\cf0 Scope of Access\cell 
+\pard\intbl\itap1\pardeftab720\qc\partightenfactor0
+\cf0 Core Capabilities\cell 
+\pard\intbl\itap1\pardeftab720\qc\partightenfactor0
+\cf0 Restricted From\cell \row
+
+\itap1\trowd \taflags0 \trgaph108\trleft-108 \trbrdrl\brdrnil \trbrdrr\brdrnil 
+\clvertalc \clshdrawnil \clwWidth706\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx1728
+\clvertalc \clshdrawnil \clwWidth2367\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx3456
+\clvertalc \clshdrawnil \clwWidth2656\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx5184
+\clvertalc \clshdrawnil \clwWidth7794\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx6912
+\clvertalc \clshdrawnil \clwWidth1715\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx8640
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Buyer
+\f0\b0 \cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 None (public store link)\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Single active store (
+\f2\fs26 /[storeSlug]
+\f0\fs24 )\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 View active products & variants, pick Inside/Outside Valley delivery location, calculate total in NPR, submit order (
+\f2\fs26 cod
+\f0\fs24 or 
+\f2\fs26 online_wallet
+\f0\fs24 ), view order receipt.\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Seller inventory/orders, other stores, platform settings, admin tools.\cell \row
+
+\itap1\trowd \taflags0 \trgaph108\trleft-108 \trbrdrl\brdrnil \trbrdrr\brdrnil 
+\clvertalc \clshdrawnil \clwWidth706\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx1728
+\clvertalc \clshdrawnil \clwWidth2367\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx3456
+\clvertalc \clshdrawnil \clwWidth2656\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx5184
+\clvertalc \clshdrawnil \clwWidth7794\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx6912
+\clvertalc \clshdrawnil \clwWidth1715\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx8640
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f1\b \cf0 Seller
+\f0\b0 \cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Authenticated user (
+\f2\fs26 phone
+\f0\fs24  / 
+\f2\fs26 email
+\f0\fs24 / magic link) scoped by 
+\f2\fs26 store_members
+\f0\fs24 \cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Owned/assigned store(s) only (
+\f2\fs26 store_id
+\f0\fs24 )\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Edit store profile, delivery fees (
+\f2\fs26 valley_fee_npr
+\f0\fs24 , 
+\f2\fs26 outside_valley_default_npr
+\f0\fs24 , location overrides), and payment settings; add/edit/toggle products & stock; advance order status (
+\f2\fs26 pending
+\f0\fs24  
+\f3 \uc0\u8594 
+\f0  
+\f2\fs26 packed
+\f0\fs24  
+\f3 \uc0\u8594 
+\f0  
+\f2\fs26 dispatched
+\f0\fs24  
+\f3 \uc0\u8594 
+\f0  
+\f2\fs26 delivered
+\f0\fs24 ); export courier CSVs; manage plan/SMS add-ons.\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Other sellers' stores, orders, or customers; global platform controls.\cell \row
+
+\itap1\trowd \taflags0 \trgaph108\trleft-108 \trbrdrl\brdrnil \trbrdrt\brdrnil \trbrdrr\brdrnil 
+\clvertalc \clshdrawnil \clwWidth706\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx1728
+\clvertalc \clshdrawnil \clwWidth2367\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx3456
+\clvertalc \clshdrawnil \clwWidth2656\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx5184
+\clvertalc \clshdrawnil \clwWidth7794\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx6912
+\clvertalc \clshdrawnil \clwWidth1715\clftsWidth3 \clmart10 \clmarl10 \clmarb10 \clmarr10 \clbrdrt\brdrnil \clbrdrl\brdrnil \clbrdrb\brdrnil \clbrdrr\brdrnil \clpadt20 \clpadl20 \clpadb20 \clpadr20 \gaph\cellx8640
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f1\b \cf0 Admin
+\f0\b0 \cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Protected operator login + explicit RBAC role\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Platform-wide (
+\f2\fs26 hamrocheckout.np
+\f0\fs24 )\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Activate/suspend stores, adjust plans/SMS credits, inspect system health/errors/audit logs, resolve escalations or abuse reports.\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Unauthorized secret/credential viewing; unlogged destructive actions.\cell \lastrow\row
+\pard\pardeftab720\partightenfactor0
+\cf0 \
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b\fs28 \cf0 Access Control Rules\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
+\ls1\ilvl0
+\fs24 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Server-side enforcement only:
+\f0\b0  Verify session authentication and role/membership inside API routes and server actions\'97never rely on hiding UI buttons.\
+\ls1\ilvl0
+\f1\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Tenant isolation (
+\f4\fs26 store_id
+\f1\fs24 ):
+\f0\b0  Every seller query and mutation must filter by 
+\f2\fs26 store_id
+\f0\fs24  and confirm the user belongs to 
+\f2\fs26 store_members
+\f0\fs24  for that store.\
+\ls1\ilvl0
+\f1\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Order integrity:
+\f0\b0  
+\f2\fs26 POST /api/orders
+\f0\fs24  validates stock, recalculates delivery fees and totals server-side, decrements stock inside a database transaction, and returns only safe order receipt fields.\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f1\b\fs36 \cf0 2. Project Architecture\
+\pard\pardeftab720\sa280\partightenfactor0
+
+\fs28 \cf0 Recommended Web-First Stack\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
+\ls2\ilvl0
+\fs24 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Frontend:
+\f0\b0  
+\f1\b Next.js (App Router)
+\f0\b0  with TypeScript and Tailwind CSS\'97server-renders store catalogs and link metadata for fast loading inside TikTok and Instagram in-app browsers, while keeping cart/checkout state light on the client.\
+\ls2\ilvl0
+\f1\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Database & Storage:
+\f0\b0  
+\f1\b PostgreSQL
+\f0\b0  for relational data and atomic stock/order transactions; object storage (such as Cloudflare R2 or S3) for compressed product images.\
+\ls2\ilvl0
+\f1\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Local Integrations (Nepal):
+\f0\b0  Payment verification flows for 
+\f1\b eSewa
+\f0\b0 , 
+\f1\b Khalti
+\f0\b0 , and 
+\f1\b Fonepay
+\f0\b0 , plus SMS/WhatsApp order notifications and courier CSV/API exports.\
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b\fs28 \cf0 Project Directory Structure\
+\pard\pardeftab720\partightenfactor0
+
+\f0\b0\fs24 \cf0 Plaintext\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f2\fs26 \cf0 hamrocheckout/\
+
+\f5 \uc0\u9500 \u9472 \u9472 
+\f2  app/\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9500 \u9472 \u9472 
+\f2  [storeSlug]/\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9500 \u9472 \u9472 
+\f2  page.tsx              # Buyer SSR page: loads store, active products, delivery rules\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9500 \u9472 \u9472 
+\f2  loading.tsx           # Mobile skeleton screen during navigation\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9500 \u9472 \u9472 
+\f2  not-found.tsx         # Fallback when storeSlug is missing or inactive\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9492 \u9472 \u9472 
+\f2  CheckoutClient.tsx    # Buyer client UI: cart, zone/location fee, checkout form\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9500 \u9472 \u9472 
+\f2  dashboard/\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9500 \u9472 \u9472 
+\f2  page.tsx              # Seller workspace: products, stock toggles, order pipeline\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9492 \u9472 \u9472 
+\f2  settings/page.tsx     # Seller store profile, valley/district fees, payment setup\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9500 \u9472 \u9472 
+\f2  admin/\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9492 \u9472 \u9472 
+\f2  page.tsx              # Admin console: store activation, plans/credits, audit logs\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9492 \u9472 \u9472 
+\f2  api/\
+
+\f5 \uc0\u9474 
+\f2        
+\f5 \uc0\u9500 \u9472 \u9472 
+\f2  orders/route.ts       # POST: transactional stock check, server fee calc, order create\
+
+\f5 \uc0\u9474 
+\f2        
+\f5 \uc0\u9500 \u9472 \u9472 
+\f2  products/route.ts     # GET/POST/PATCH: seller product & stock management (store-scoped)\
+
+\f5 \uc0\u9474 
+\f2        
+\f5 \uc0\u9492 \u9472 \u9472 
+\f2  admin/stores/route.ts # Admin store status & credit actions (admin-role gated)\
+
+\f5 \uc0\u9500 \u9472 \u9472 
+\f2  lib/\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9500 \u9472 \u9472 
+\f2  auth.ts                   # Session & role/store_members authorization helpers\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9500 \u9472 \u9472 
+\f2  delivery.ts               # Shared delivery zone & location override calculator\
+
+\f5 \uc0\u9474 
+\f2    
+\f5 \uc0\u9492 \u9472 \u9472 
+\f2  db.ts                     # PostgreSQL client & transaction helper\
+
+\f5 \uc0\u9492 \u9472 \u9472 
+\f2  sql/\
+    
+\f5 \uc0\u9492 \u9472 \u9472 
+\f2  schema.sql                # Tables, indexes, constraints, and seed data\
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b\fs28 \cf0 Core Relational Data Model\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
+\ls3\ilvl0
+\f4\fs26 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 users
+\f1\fs24 :
+\f0\b0  
+\f2\fs26 id
+\f0\fs24 , 
+\f2\fs26 full_name
+\f0\fs24 , 
+\f2\fs26 phone
+\f0\fs24 , 
+\f2\fs26 email
+\f0\fs24 , 
+\f2\fs26 platform_role
+\f0\fs24  (
+\f2\fs26 user
+\f0\fs24  | 
+\f2\fs26 admin
+\f0\fs24 ), 
+\f2\fs26 created_at
+\f0\fs24 .\
+\ls3\ilvl0
+\f4\b\fs26 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 stores
+\f1\fs24 :
+\f0\b0  
+\f2\fs26 id
+\f0\fs24 , 
+\f2\fs26 slug
+\f0\fs24  (unique), 
+\f2\fs26 name
+\f0\fs24 , 
+\f2\fs26 phone
+\f0\fs24 , 
+\f2\fs26 is_active
+\f0\fs24 , 
+\f2\fs26 valley_fee_npr
+\f0\fs24 , 
+\f2\fs26 outside_valley_default_npr
+\f0\fs24 , 
+\f2\fs26 free_shipping_above_npr
+\f0\fs24  (nullable), 
+\f2\fs26 cod_enabled
+\f0\fs24 , 
+\f2\fs26 qr_image_url
+\f0\fs24  (nullable), 
+\f2\fs26 sms_credits
+\f0\fs24 , 
+\f2\fs26 created_at
+\f0\fs24 .\
+\ls3\ilvl0
+\f4\b\fs26 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 store_members
+\f1\fs24 :
+\f0\b0  
+\f2\fs26 store_id
+\f0\fs24 , 
+\f2\fs26 user_id
+\f0\fs24 , 
+\f2\fs26 member_role
+\f0\fs24  (
+\f2\fs26 owner
+\f0\fs24  | 
+\f2\fs26 staff
+\f0\fs24 ), primary key 
+\f2\fs26 (store_id, user_id)
+\f0\fs24 .\
+\ls3\ilvl0
+\f4\b\fs26 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 store_delivery_overrides
+\f1\fs24 :
+\f0\b0  
+\f2\fs26 id
+\f0\fs24 , 
+\f2\fs26 store_id
+\f0\fs24 , 
+\f2\fs26 location_key
+\f0\fs24  (e.g., 
+\f2\fs26 pokhara
+\f0\fs24 , 
+\f2\fs26 chitwan
+\f0\fs24 , 
+\f2\fs26 butwal-bhairahawa
+\f0\fs24 , 
+\f2\fs26 dang-ghorahi-tulsipur
+\f0\fs24 ), 
+\f2\fs26 fee_npr
+\f0\fs24 .\
+\ls3\ilvl0
+\f4\b\fs26 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 products
+\f1\fs24 :
+\f0\b0  
+\f2\fs26 id
+\f0\fs24 , 
+\f2\fs26 store_id
+\f0\fs24 , 
+\f2\fs26 title
+\f0\fs24 , 
+\f2\fs26 price_npr
+\f0\fs24 , 
+\f2\fs26 stock_count
+\f0\fs24 , 
+\f2\fs26 variants_json
+\f0\fs24 , 
+\f2\fs26 image_url
+\f0\fs24 , 
+\f2\fs26 is_active
+\f0\fs24 , 
+\f2\fs26 created_at
+\f0\fs24 .\
+\ls3\ilvl0
+\f4\b\fs26 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 orders
+\f1\fs24 :
+\f0\b0  
+\f2\fs26 id
+\f0\fs24 , 
+\f2\fs26 store_id
+\f0\fs24 , 
+\f2\fs26 customer_name
+\f0\fs24 , 
+\f2\fs26 customer_phone
+\f0\fs24 , 
+\f2\fs26 zone
+\f0\fs24  (
+\f2\fs26 inside_valley
+\f0\fs24  | 
+\f2\fs26 outside_valley
+\f0\fs24 ), 
+\f2\fs26 location_key
+\f0\fs24 , 
+\f2\fs26 landmark
+\f0\fs24 , 
+\f2\fs26 payment_method
+\f0\fs24 (
+\f2\fs26 cod
+\f0\fs24  | 
+\f2\fs26 online_wallet
+\f0\fs24 ), 
+\f2\fs26 subtotal_npr
+\f0\fs24 , 
+\f2\fs26 delivery_fee_npr
+\f0\fs24 , 
+\f2\fs26 total_npr
+\f0\fs24 , 
+\f2\fs26 status
+\f0\fs24  (
+\f2\fs26 pending
+\f0\fs24  | 
+\f2\fs26 packed
+\f0\fs24  | 
+\f2\fs26 dispatched
+\f0\fs24  | 
+\f2\fs26 delivered
+\f0\fs24 ), 
+\f2\fs26 items_json
+\f0\fs24 , 
+\f2\fs26 created_at
+\f0\fs24 .\
+\ls3\ilvl0
+\f4\b\fs26 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 admin_audit_logs
+\f1\fs24 :
+\f0\b0  
+\f2\fs26 id
+\f0\fs24 , 
+\f2\fs26 admin_user_id
+\f0\fs24 , 
+\f2\fs26 action
+\f0\fs24 , 
+\f2\fs26 target_type
+\f0\fs24 , 
+\f2\fs26 target_id
+\f0\fs24 , 
+\f2\fs26 metadata_json
+\f0\fs24 , 
+\f2\fs26 created_at
+\f0\fs24 .\
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b\fs28 \cf0 End-to-End Request & Data Flow\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
+\ls4\ilvl0
+\fs24 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	1	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Buyer Opens Store (
+\f4\fs26 GET /[storeSlug]
+\f1\fs24 ):
+\f0\b0  Server Component fetches 
+\f2\fs26 stores
+\f0\fs24  by 
+\f2\fs26 slug
+\f0\fs24 , checks 
+\f2\fs26 is_active
+\f0\fs24 , loads active 
+\f2\fs26 products
+\f0\fs24 and 
+\f2\fs26 store_delivery_overrides
+\f0\fs24 , and renders 
+\f2\fs26 CheckoutClient
+\f0\fs24 .\
+\ls4\ilvl0
+\f1\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	2	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Buyer Calculates & Submits Order (
+\f4\fs26 POST /api/orders
+\f1\fs24 ):
+\f0\b0  Client sends selected 
+\f2\fs26 productId
+\f0\fs24  + 
+\f2\fs26 qty
+\f0\fs24 , 
+\f2\fs26 zone
+\f0\fs24 , 
+\f2\fs26 locationKey
+\f0\fs24 , customer contact/landmark, and 
+\f2\fs26 paymentMethod
+\f0\fs24 . Server runs a transaction locking product rows, verifying 
+\f2\fs26 stock_count >= qty
+\f0\fs24 , decrementing 
+\f2\fs26 stock_count
+\f0\fs24 , recomputing 
+\f2\fs26 subtotal_npr
+\f0\fs24 , 
+\f2\fs26 delivery_fee_npr
+\f0\fs24 , and 
+\f2\fs26 total_npr
+\f0\fs24 , and inserting the 
+\f2\fs26 pending
+\f0\fs24  order.\
+\ls4\ilvl0
+\f1\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	3	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Seller Fulfills Order (
+\f4\fs26 /dashboard
+\f1\fs24 ):
+\f0\b0  Authenticated seller views 
+\f2\fs26 pending
+\f0\fs24  orders for their 
+\f2\fs26 store_id
+\f0\fs24 , updates status through 
+\f2\fs26 packed
+\f0\fs24  
+\f3 \uc0\u8594 
+\f0  
+\f2\fs26 dispatched
+\f0\fs24  
+\f3 \uc0\u8594 
+\f0  
+\f2\fs26 delivered
+\f0\fs24 , and exports order rows for courier dispatch.\
+\ls4\ilvl0
+\f1\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	4	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Admin Governs Platform (
+\f4\fs26 /admin
+\f1\fs24 ):
+\f0\b0  Authenticated 
+\f2\fs26 admin
+\f0\fs24  user activates/suspends stores, tops up SMS credits or plan status, and records actions in 
+\f2\fs26 admin_audit_logs
+\f0\fs24 .\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f1\b\fs36 \cf0 3. Recommended Next Build Step\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\b0\fs24 \cf0 Start by creating the PostgreSQL schema (
+\f2\fs26 users
+\f0\fs24 , 
+\f2\fs26 stores
+\f0\fs24 , 
+\f2\fs26 store_members
+\f0\fs24 , 
+\f2\fs26 store_delivery_overrides
+\f0\fs24 , 
+\f2\fs26 products
+\f0\fs24 , 
+\f2\fs26 orders
+\f0\fs24 , 
+\f2\fs26 admin_audit_logs
+\f0\fs24 ) and 
+\f2\fs26 lib/auth.ts
+\f0\fs24  so every Seller and Admin route enforces role and 
+\f2\fs26 store_id
+\f0\fs24  checks from day one.\
+\pard\pardeftab720\partightenfactor0
+\cf0 \
+}

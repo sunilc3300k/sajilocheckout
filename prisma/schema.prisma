@@ -1,0 +1,175 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PlatformRole {
+  USER
+  ADMIN
+
+  @@map("platform_role")
+}
+
+enum StoreMemberRole {
+  OWNER
+  STAFF
+
+  @@map("store_member_role")
+}
+
+enum DeliveryZone {
+  INSIDE_VALLEY
+  OUTSIDE_VALLEY
+
+  @@map("delivery_zone")
+}
+
+enum PaymentMethod {
+  COD
+  ONLINE_WALLET
+
+  @@map("payment_method")
+}
+
+enum OrderStatus {
+  PENDING
+  PACKED
+  DISPATCHED
+  DELIVERED
+
+  @@map("order_status")
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  COD_DUE
+
+  @@map("payment_status")
+}
+
+model User {
+  id           String       @id @default(uuid()) @db.Uuid
+  fullName     String       @map("full_name")
+  phone        String?      @unique
+  email        String       @unique
+  passwordHash String       @map("password_hash")
+  platformRole PlatformRole @default(USER) @map("platform_role")
+  memberships  StoreMember[]
+  auditLogs    AdminAuditLog[]
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Store {
+  id                      String             @id @default(uuid()) @db.Uuid
+  slug                    String             @unique
+  name                    String
+  phone                   String?
+  isActive                Boolean            @default(true) @map("is_active")
+  valleyFeeNpr            Int                @map("valley_fee_npr")
+  outsideValleyDefaultNpr Int                @map("outside_valley_default_npr")
+  freeShippingAboveNpr    Int?               @map("free_shipping_above_npr")
+  codEnabled              Boolean            @default(true) @map("cod_enabled")
+  qrImageUrl              String?            @map("qr_image_url")
+  smsCredits              Int                @default(0) @map("sms_credits")
+  monthlyOrderLimit       Int                @default(20) @map("monthly_order_limit")
+  subscriptionExpiresAt   DateTime?          @map("subscription_expires_at")
+  memberships             StoreMember[]
+  products                Product[]
+  deliveryOverrides       DeliveryOverride[]
+  orders                  Order[]
+  createdAt               DateTime           @default(now()) @map("created_at")
+  updatedAt               DateTime           @updatedAt @map("updated_at")
+
+  @@map("stores")
+}
+
+model StoreMember {
+  storeId   String          @db.Uuid @map("store_id")
+  userId    String          @db.Uuid @map("user_id")
+  role      StoreMemberRole @default(STAFF) @map("member_role")
+  store     Store           @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime        @default(now()) @map("created_at")
+
+  @@id([storeId, userId])
+  @@index([userId])
+  @@map("store_members")
+}
+
+model DeliveryOverride {
+  id          String   @id @default(uuid()) @db.Uuid
+  storeId     String   @db.Uuid @map("store_id")
+  locationKey String   @map("location_key")
+  feeNpr      Int      @map("fee_npr")
+  store       Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@unique([storeId, locationKey])
+  @@map("store_delivery_overrides")
+}
+
+model Product {
+  id         String   @id @default(uuid()) @db.Uuid
+  storeId    String   @db.Uuid @map("store_id")
+  title      String
+  priceNpr   Int      @map("price_npr")
+  stockCount Int      @default(0) @map("stock_count")
+  variants   Json?
+  imageUrl   String?  @map("image_url")
+  isActive   Boolean  @default(true) @map("is_active")
+  store      Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([storeId, isActive])
+  @@map("products")
+}
+
+model Order {
+  id                 String        @id @default(uuid()) @db.Uuid
+  storeId            String        @db.Uuid @map("store_id")
+  customerName       String        @map("customer_name")
+  customerPhone      String        @map("customer_phone")
+  zone               DeliveryZone
+  locationKey        String?       @map("location_key")
+  landmark           String
+  paymentMethod      PaymentMethod @map("payment_method")
+  paymentStatus      PaymentStatus @default(COD_DUE) @map("payment_status")
+  subtotalNpr        Int           @map("subtotal_npr")
+  deliveryFeeNpr     Int           @map("delivery_fee_npr")
+  totalNpr           Int           @map("total_npr")
+  status             OrderStatus   @default(PENDING)
+  items              Json          @map("items_json")
+  courierName        String?       @map("courier_name")
+  trackingReference  String?       @map("tracking_reference")
+  store              Store         @relation(fields: [storeId], references: [id], onDelete: Restrict)
+  createdAt          DateTime      @default(now()) @map("created_at")
+  updatedAt          DateTime      @updatedAt @map("updated_at")
+
+  @@index([storeId, status, createdAt])
+  @@index([storeId, createdAt])
+  @@map("orders")
+}
+
+model AdminAuditLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  adminUserId String   @db.Uuid @map("admin_user_id")
+  action      String
+  targetType  String   @map("target_type")
+  targetId    String   @map("target_id")
+  metadata    Json?    @map("metadata_json")
+  admin       User     @relation(fields: [adminUserId], references: [id], onDelete: Restrict)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([adminUserId, createdAt])
+  @@index([targetType, targetId])
+  @@map("admin_audit_logs")
+}
