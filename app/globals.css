@@ -495,9 +495,9 @@ button, input, select { font: inherit; }
 .products-panel-heading { padding: 17px 18px; }.products-panel-heading h2, .product-form-panel h2 { color: #2b3c30; font-family: Georgia, serif; font-size: 18px; }
 .seller-product { grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; padding: 14px 16px; transition: background .15s; }.seller-product:hover { background: #fbfcfa; }
 .seller-product .product-art { width: 84px; height: 84px; border-radius: 11px; background: linear-gradient(140deg, #f3f0e5, #e8efe3); }
-.product-image-dialog { width: min(900px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 16px; overflow: auto; }
-.product-image-dialog > img { display: block; width: 100%; height: min(75vh, 760px); margin: auto; object-fit: contain; }
-.product-image-dialog > p { margin: 12px 40px 0; color: #48594c; font-size: 13px; font-weight: 700; text-align: center; }
+.product-image-dialog { width: min(1000px, calc(100vw - 16px)); max-height: calc(100vh - 12px); padding: 10px; overflow: auto; }
+.product-image-dialog > img { display: block; width: 100%; height: min(88vh, 1000px); margin: auto; object-fit: contain; }
+.product-image-dialog > p { margin: 8px 40px 0; color: #48594c; font-size: 13px; font-weight: 700; text-align: center; }
 .product-image-dialog-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #dfe4de; border-radius: 50%; background: rgba(255,255,255,.94); color: #385f45; font-size: 22px; line-height: 1; cursor: pointer; }
 .product-image-dialog-close:focus-visible { outline: 3px solid rgba(105,157,105,.5); outline-offset: 2px; }
 .seller-product-info strong { color: #2c3b30; font-size: 12px; }.seller-product-info > span { font-size: 10px; }
