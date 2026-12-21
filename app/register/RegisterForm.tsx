@@ -43,8 +43,26 @@ export default function RegisterForm() {
           outsideValleyDefaultNpr,
         }),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error ?? "Could not create your account.");
+      let result: unknown;
+      try {
+        result = await response.json();
+      } catch (parseError) {
+        if (!(parseError instanceof SyntaxError)) throw parseError;
+        if (!response.ok) {
+          throw new Error(`Could not create your account (server error ${response.status}). Please try again.`);
+        }
+        throw new Error("The server returned an invalid response. Please try again.");
+      }
+      if (!response.ok) {
+        const message =
+          typeof result === "object" &&
+          result !== null &&
+          "error" in result &&
+          typeof result.error === "string"
+            ? result.error
+            : `Could not create your account (server error ${response.status}). Please try again.`;
+        throw new Error(message);
+      }
       router.replace("/dashboard");
     } catch (registerError) {
       setError(registerError instanceof Error ? registerError.message : "Could not create your account.");
