@@ -66,7 +66,7 @@ export default function RegisterForm() {
       <label htmlFor="store-name">Store name</label>
       <input id="store-name" value={storeName} onChange={(event) => updateStoreName(event.target.value)} required maxLength={100} />
       <label htmlFor="store-slug">Checkout link</label>
-      <div className="slug-input"><span>hamrocheckout.np/</span><input id="store-slug" value={storeSlug} onChange={(event) => { setSlugEdited(true); setStoreSlug(event.target.value.toLowerCase()); }} required minLength={3} maxLength={50} pattern="[a-z0-9][a-z0-9-]*[a-z0-9]" /></div>
+      <div className="slug-input"><span>hamrocheckout.np/</span><input id="store-slug" value={storeSlug} onChange={(event) => { setSlugEdited(true); setStoreSlug(event.target.value.toLowerCase()); }} required minLength={3} maxLength={50} pattern="[a-z0-9](?:[a-z0-9]|-)*[a-z0-9]" /></div>
       <div className="register-fees">
         <label htmlFor="valley-fee">Inside Valley delivery (NPR)<input id="valley-fee" name="valleyFeeNpr" type="number" min={0} max={100000} defaultValue={150} required /></label>
         <label htmlFor="outside-fee">Outside Valley default (NPR)<input id="outside-fee" name="outsideValleyDefaultNpr" type="number" min={0} max={100000} defaultValue={250} required /></label>
