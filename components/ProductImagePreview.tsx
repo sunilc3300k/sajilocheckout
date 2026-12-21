@@ -25,7 +25,7 @@ export default function ProductImagePreview({ imageUrl, alt, className, children
   return (
     <>
       <button
-        className={className}
+        className={`${className} product-image-preview-trigger`}
         type="button"
         aria-label={`View image: ${alt}`}
         onClick={() => setOpen(true)}
