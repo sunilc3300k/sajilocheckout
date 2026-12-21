@@ -36,6 +36,7 @@ export default function RegisterForm() {
         body: JSON.stringify({
           fullName: form.get("fullName"),
           email: form.get("email"),
+          phone: form.get("phone"),
           password: form.get("password"),
           storeName,
           storeSlug,
@@ -77,6 +78,8 @@ export default function RegisterForm() {
       <input id="full-name" name="fullName" autoComplete="name" required maxLength={100} />
       <label htmlFor="register-email">Email address</label>
       <input id="register-email" name="email" type="email" autoComplete="email" required maxLength={254} />
+      <label htmlFor="register-phone">Phone number <span>10 digits</span></label>
+      <input id="register-phone" name="phone" type="tel" autoComplete="tel-national" inputMode="numeric" pattern="[0-9]{10}" required maxLength={10} placeholder="98XXXXXXXX" title="Enter a 10-digit Nepali phone number" />
       <label htmlFor="new-password">Password <span>At least 8 characters</span></label>
       <input id="new-password" name="password" type="password" autoComplete="new-password" required minLength={8} maxLength={128} />
 

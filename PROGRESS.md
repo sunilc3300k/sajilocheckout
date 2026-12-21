@@ -1,6 +1,6 @@
 # HamroCheckout
 
-Last updated: 2026-12-09
+Last updated: 2026-12-21
 
 HamroCheckout is a mobile-first, one-page checkout-link app for Nepali social-commerce sellers. It provides public store links, buyer checkout, seller product and order management, and a platform-admin console.
 
@@ -24,6 +24,7 @@ HamroCheckout is a mobile-first, one-page checkout-link app for Nepali social-co
 - Confirmation dialogs protect sign-out, payment confirmation, and fulfilment updates.
 - `/dashboard/products` lets sellers create and update products, set price, stock, variants, image URL, and visibility, and copy or open their public store link.
 - Seller passwords require at least 8 characters.
+- Seller registration collects a required 10-digit phone number, uses a browser-compatible checkout-slug pattern, and reports non-JSON API failures with an HTTP status. A Vercel signup outage caused by the missing `public.users` table has been resolved.
 
 ### Platform administration
 
@@ -55,7 +56,7 @@ The latest production build and TypeScript check passed with:
 npm run build
 ```
 
-Database commands are available as `npm run db:validate`, `npm run db:deploy`, and `npm run db:generate`. Local database and session configuration is kept in environment files; do not commit secrets.
+Database commands are available as `npm run db:validate`, `npm run db:deploy`, and `npm run db:generate`. Run `npm run db:deploy` against the deployment database to apply checked-in migrations before accepting production registrations. Local database and session configuration is kept in environment files; do not commit secrets.
 
 ## Key Files
 

@@ -5,6 +5,7 @@ import { getDb } from "@/lib/db";
 import { hashPassword } from "@/lib/password";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_PATTERN = /^[0-9]{10}$/;
 const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{1,48}[a-z0-9])$/;
 const RESERVED_SLUGS = new Set(["admin", "api", "auth", "dashboard", "register", "sign-in"]);
 
@@ -33,6 +34,7 @@ export async function POST(request: Request) {
   const input = body;
   const fullName = typeof input.fullName === "string" ? input.fullName.trim() : "";
   const email = typeof input.email === "string" ? input.email.trim().toLowerCase() : "";
+  const phone = typeof input.phone === "string" ? input.phone.trim() : "";
   const password = typeof input.password === "string" ? input.password : "";
   const storeName = typeof input.storeName === "string" ? input.storeName.trim() : "";
   const storeSlug = typeof input.storeSlug === "string" ? input.storeSlug.trim().toLowerCase() : "";
@@ -42,13 +44,14 @@ export async function POST(request: Request) {
   if (
     !fullName || fullName.length > 100 ||
     !EMAIL_PATTERN.test(email) || email.length > 254 ||
+    !PHONE_PATTERN.test(phone) ||
     password.length < 8 || password.length > 128 ||
     !storeName || storeName.length > 100 ||
     !SLUG_PATTERN.test(storeSlug) || RESERVED_SLUGS.has(storeSlug) ||
     !isValidFee(valleyFeeNpr) || !isValidFee(outsideValleyDefaultNpr)
   ) {
     return NextResponse.json({
-      error: "Check your details. Passwords must be at least 8 characters and store links must use 3–50 lowercase letters, numbers, or hyphens.",
+      error: "Check your details. Enter a 10-digit phone number, use a password of at least 8 characters, and use a valid store link.",
     }, { status: 400 });
   }
 
@@ -62,7 +65,7 @@ export async function POST(request: Request) {
   try {
     const account = await getDb().$transaction(async (transaction) => {
       const user = await transaction.user.create({
-        data: { fullName, email, passwordHash },
+        data: { fullName, email, phone, passwordHash },
         select: { id: true },
       });
       const store = await transaction.store.create({
@@ -86,7 +89,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ store: account.store }, { status: 201 });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      return NextResponse.json({ error: "That email or store link is already registered." }, { status: 409 });
+      return NextResponse.json({ error: "That email, phone number, or store link is already registered." }, { status: 409 });
     }
     throw error;
   }
