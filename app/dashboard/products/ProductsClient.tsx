@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import BrandMark from "@/components/BrandMark";
-import { useEffect, useRef, useState } from "react";
+import ProductImagePreview from "@/components/ProductImagePreview";
+import { useEffect, useState } from "react";
 
 type Store = { name: string; slug: string };
 type Product = {
@@ -49,7 +50,6 @@ function formFromProduct(product: Product): ProductForm {
 export default function ProductsClient({ stores }: { stores: Store[] }) {
   const [storeSlug, setStoreSlug] = useState(stores[0].slug);
   const [products, setProducts] = useState<Product[]>([]);
-  const [previewProduct, setPreviewProduct] = useState<Product | null>(null);
   const [form, setForm] = useState<ProductForm>(emptyForm);
   const [editingId, setEditingId] = useState("");
   const [loading, setLoading] = useState(true);
@@ -58,15 +58,7 @@ export default function ProductsClient({ stores }: { stores: Store[] }) {
   const [notice, setNotice] = useState("");
   const [shareCopied, setShareCopied] = useState(false);
   const [origin, setOrigin] = useState("");
-  const imageDialogRef = useRef<HTMLDialogElement>(null);
   const activeStore = stores.find((store) => store.slug === storeSlug) ?? stores[0];
-
-  useEffect(() => {
-    const dialog = imageDialogRef.current;
-    if (!dialog) return;
-    if (previewProduct && !dialog.open) dialog.showModal();
-    if (!previewProduct && dialog.open) dialog.close();
-  }, [previewProduct]);
 
   useEffect(() => {
     setOrigin(window.location.origin);
@@ -197,14 +189,13 @@ export default function ProductsClient({ stores }: { stores: Store[] }) {
                 {products.map((product) => (
                   <article className="seller-product" key={product.id}>
                     {product.imageUrl ? (
-                      <button
+                      <ProductImagePreview
                         className="product-art seller-product-image-button"
-                        type="button"
-                        aria-label={`View image for ${product.title}`}
-                        onClick={() => setPreviewProduct(product)}
+                        imageUrl={product.imageUrl}
+                        alt={product.title}
                       >
                         <img src={product.imageUrl} alt="" loading="lazy" />
-                      </button>
+                      </ProductImagePreview>
                     ) : (
                       <div className="product-art"><span aria-hidden="true">＋</span></div>
                     )}
@@ -250,34 +241,6 @@ export default function ProductsClient({ stores }: { stores: Store[] }) {
           </section>
         </div>
       </div>
-      <dialog
-        ref={imageDialogRef}
-        className="app-dialog product-image-dialog"
-        aria-labelledby="product-image-dialog-title"
-        onCancel={(event) => {
-          event.preventDefault();
-          setPreviewProduct(null);
-        }}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) setPreviewProduct(null);
-        }}
-      >
-        {previewProduct?.imageUrl && (
-          <>
-            <button
-              className="product-image-dialog-close"
-              type="button"
-              autoFocus
-              aria-label="Close image preview"
-              onClick={() => setPreviewProduct(null)}
-            >
-              ×
-            </button>
-            <img src={previewProduct.imageUrl} alt={previewProduct.title} />
-            <p id="product-image-dialog-title">{previewProduct.title}</p>
-          </>
-        )}
-      </dialog>
     </main>
   );
 }

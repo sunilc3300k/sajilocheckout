@@ -5,6 +5,7 @@ import type { Product } from "@/lib/store";
 import { calculateDeliveryFee } from "@/lib/delivery";
 import AlertDialog from "@/components/AlertDialog";
 import BrandMark from "@/components/BrandMark";
+import ProductImagePreview from "@/components/ProductImagePreview";
 
 type Props = {
   storeSlug: string;
@@ -159,12 +160,18 @@ export default function CheckoutClient({ storeSlug, storeName, products, deliver
                     <div className="store-product-image">
                       <span className="product-image-fallback" aria-hidden="true">{product.emoji || "✧"}</span>
                       {product.imageUrl && (
-                        <img
-                          src={product.imageUrl}
+                        <ProductImagePreview
+                          className="store-product-image-preview"
+                          imageUrl={product.imageUrl}
                           alt={product.name}
-                          loading="lazy"
-                          onError={(event) => { event.currentTarget.style.display = "none"; }}
-                        />
+                        >
+                          <img
+                            src={product.imageUrl}
+                            alt=""
+                            loading="lazy"
+                            onError={(event) => { event.currentTarget.style.display = "none"; }}
+                          />
+                        </ProductImagePreview>
                       )}
                       {quantity > 0 && <span className="in-cart-badge">In your cart</span>}
                     </div>
